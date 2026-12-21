@@ -95,3 +95,35 @@ figures/figure1/featureplot_marker_genes.pdf
 Large sequencing data and large Seurat objects are not uploaded to GitHub.
 
 This repository is used to store code, documentation and small result files only.
+
+## Version history
+
+| Version | Branch | Date | Notes |
+| --- | --- | --- | --- |
+| v1.0 | `main` | 2026-12-21 | Initial workflow: Seurat object creation, QC, clustering, marker analysis |
+| v1.1 | `revision_1` → `main` (Pull Request #1) | 2026-12-21 | QC threshold tightened: `percent.mt < 15` → `percent.mt < 10` |
+
+## Branch conventions
+
+- `main`: keeps the stable, reproducible version only.
+- `revision_1`: revision branch used for parameter adjustment, reviewed and merged into `main` through Pull Request #1.
+
+## Git workflow used in this project
+
+```bash
+git status
+git add .
+git commit -m "Tighten mitochondrial filtering threshold to 10% in QC script"
+git push
+
+git checkout -b revision_1
+git push -u origin revision_1
+# then open a Pull Request on GitHub and merge it into main
+```
+
+Commit messages in this repository follow the pattern "Verb + object + context", for example:
+
+```text
+Initial commit for scRNA-seq analysis workflow
+Update mitochondrial filtering threshold in scRNA-seq QC script
+```
